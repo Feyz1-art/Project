@@ -1,0 +1,313 @@
+#:kivy 2.3.0
+#:import dp kivy.metrics.dp
+
+<NeedCard@MDCard>:
+    style: 'elevated'
+    icon: 'heart'
+    amount: 0
+    caption: 'Життя'
+    orientation: 'vertical'
+    padding: dp(4)
+    spacing: dp(1)
+    radius: [dp(8)]
+    
+    MDBoxLayout:
+        orientation: 'horizontal'
+        spacing: dp(2)
+        MDIcon:
+            icon: root.icon
+            size_hint_x: None
+            width: dp(18)
+        MDLabel:
+            text: str(root.amount)
+            font_style: 'Title'
+            role: 'small'
+            halign: 'right'
+            bold: True
+
+    MDLinearProgressIndicator:
+        value: root.amount
+        max: 100
+        size_hint_y: None
+        height: dp(2)
+
+    MDLabel:
+        text: root.caption
+        font_style: 'Body'
+        role: 'small'
+        size_hint_y: None
+        height: dp(12)
+        halign: 'center'
+
+
+<HomeScreen>:
+    Image:
+        source: 'assets/12.jpg'
+        fit_mode: 'cover'
+        pos: root.pos
+        size: root.size
+
+    Image:
+        id: pet
+        source: app.pet_source
+        fit_mode: 'contain'
+        pos_hint: {'center_x': 0.5, 'center_y': 0.45}
+        size_hint: (0.65, 0.28)
+
+    MDBoxLayout:
+        orientation: 'vertical'
+        size_hint: (0.95, None)
+        height: dp(100)
+        pos_hint: {'center_x': 0.5, 'top': 0.98}
+        spacing: dp(4)
+
+        MDBoxLayout:
+            orientation: 'horizontal'
+            size_hint_y: None
+            height: dp(34)
+            spacing: dp(8)
+
+            MDCard:
+                padding: dp(6), dp(2)
+                spacing: dp(4)
+                style: 'filled'
+                radius: [dp(8)]
+                orientation: 'horizontal'
+                MDIcon:
+                    icon: 'paw'
+                    pos_hint: {'center_y': 0.5}
+                MDLabel:
+                    text: app.pet_name
+                    font_style: 'Title'
+                    role: 'small'
+                    valign: 'center'
+
+            MDCard:
+                padding: dp(6), dp(2)
+                spacing: dp(4)
+                style: 'filled'
+                radius: [dp(8)]
+                orientation: 'horizontal'
+                MDIcon:
+                    icon: 'bitcoin'
+                    pos_hint: {'center_y': 0.5}
+                MDLabel:
+                    text: str(app.coins)
+                    font_style: 'Title'
+                    role: 'small'
+                    halign: 'right'
+                    bold: True
+                    valign: 'center'
+
+        MDBoxLayout:
+            orientation: 'horizontal'
+            spacing: dp(4)
+            NeedCard:
+                caption: 'Енергія'
+                amount: app.energy
+                icon: 'flash'
+            NeedCard:
+                caption: 'Ситість'
+                amount: app.fullness
+                icon: 'food'
+            NeedCard:
+                caption: 'Щастя'
+                amount: app.happiness
+                icon: 'emoticon-happy'
+
+    MDBoxLayout:
+        orientation: 'vertical'
+        pos_hint: {'center_x': 0.5, 'y': 0.1}
+        spacing: dp(4)
+        size_hint: (0.9, None)
+        height: dp(70)
+
+        MDCard:
+            style: 'outlined'
+            size_hint_y: None
+            height: dp(24)
+            padding: dp(4), 0
+            radius: [dp(6)]
+            MDLabel:
+                text: app.message
+                font_style: 'Body'
+                role: 'small'
+                halign: 'center'
+                valign: 'center'
+
+        MDBoxLayout:
+            orientation: 'horizontal'
+            size_hint_y: None
+            height: dp(34)
+            spacing: dp(4)
+            
+            MDButton:
+                style: 'filled'
+                size_hint_x: 1
+                on_release: root.feed_pet()
+                MDButtonText:
+                    text: 'Годувати'
+                    pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+
+            MDButton:
+                style: 'filled'
+                size_hint_x: 1
+                on_release: root.play_pet()
+                MDButtonText:
+                    text: 'Гратися'
+                    pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+
+            MDButton:
+                style: 'filled'
+                size_hint_x: 1
+                on_release: root.sleep_pet()
+                MDButtonText:
+                    text: 'Спати'
+                    pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+
+
+<GameScreen>:
+    md_bg_color: app.theme_cls.backgroundColor
+    
+    MDBoxLayout:
+        orientation: 'vertical'
+        padding: dp(12)
+        spacing: dp(10)
+
+        MDCard:
+            style: 'outlined'
+            size_hint_y: None
+            height: dp(50)
+            padding: dp(12), 0
+            radius: [dp(10)]
+            
+            MDBoxLayout:
+                orientation: 'horizontal'
+                MDLabel:
+                    text: f"Час: {int(root.timer)}с"
+                    font_style: 'Title'
+                    role: 'small'
+                    valign: 'center'
+                MDLabel:
+                    text: f"Best: {int(root.best_score)}"
+                    font_style: 'Title'
+                    role: 'small'
+                    halign: 'center'
+                    valign: 'center'
+                MDLabel:
+                    text: f"Score: {root.score}"
+                    font_style: 'Title'
+                    role: 'small'
+                    halign: 'right'
+                    valign: 'center'
+                    bold: True
+
+        FloatLayout:
+            id: game_area
+            size_hint: (1, 1)
+            canvas.before:
+                Color:
+                    rgba: 0.94, 0.96, 0.94, 1
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [dp(12)]
+
+            Image:
+                id: game_pet
+                source: app.pet_source
+                size_hint: None, None
+                size: dp(65), dp(65)
+                x: game_area.x + max(0, game_area.width - self.width) * root.player_x
+                y: game_area.y + dp(20) + root.jump_offset
+                fit_mode: 'contain'
+
+            MDButton:
+                style: 'filled'
+                size_hint: (None, None)
+                size: dp(140), dp(44)
+                pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+                opacity: 0 if root.started else 1
+                disabled: root.started
+                on_release: root.start_game()
+                MDButtonText:
+                    text: 'Старт гри'
+                    pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+
+        # Нижня панель: квадратні кнопки зі стрілочками
+        MDBoxLayout:
+            orientation: 'horizontal'
+            size_hint: (None, None)
+            size: dp(160), dp(70)
+            pos_hint: {'center_x': 0.5}
+            spacing: dp(15)
+
+            MDButton:
+                style: 'filled'
+                size_hint: (None, None)
+                size: dp(70), dp(70)
+                on_press: root.set_move_left(True)
+                on_release: root.set_move_left(False)
+                MDIcon:
+                    icon: 'arrow-left'
+                    theme_text_color: 'Custom'
+                    text_color: 1, 1, 1, 1
+                    pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+
+            MDButton:
+                style: 'filled'
+                size_hint: (None, None)
+                size: dp(70), dp(70)
+                on_press: root.set_move_right(True)
+                on_release: root.set_move_right(False)
+                MDIcon:
+                    icon: 'arrow-right'
+                    theme_text_color: 'Custom'
+                    text_color: 1, 1, 1, 1
+                    pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+
+
+<ShopScreen>:
+    md_bg_color: app.theme_cls.backgroundColor
+    MDBoxLayout:
+        orientation: 'vertical'
+        padding: dp(20)
+        MDLabel:
+            text: 'Магазин'
+            halign: 'center'
+            valign: 'center'
+            font_style: 'Headline'
+
+
+MDBoxLayout:
+    orientation: 'vertical'
+    md_bg_color: app.theme_cls.backgroundColor
+
+    ScreenManager:
+        id: screens
+        HomeScreen:
+            name: 'home'
+        GameScreen:
+            name: 'game'
+        ShopScreen:
+            name: 'shop'
+
+    MDNavigationBar:
+        size_hint_y: None
+        height: dp(56)
+
+        MDNavigationItem:
+            active: True
+            on_release: screens.current = 'home'
+            MDNavigationItemIcon:
+                icon: 'home'
+
+        MDNavigationItem:
+            on_release: screens.current = 'game'
+            MDNavigationItemIcon:
+                icon: 'gamepad-variant'
+
+        MDNavigationItem:
+            on_release: screens.current = 'shop'
+            MDNavigationItemIcon:
+                icon: 'store'
